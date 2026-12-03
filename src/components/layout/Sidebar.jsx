@@ -5,12 +5,13 @@ import {
   Map,
   CalendarDays,
   Heart,
-  Settings,
   Plus,
-  Sparkles
+  Sparkles,
+  LogOut
 } from 'lucide-react';
 
 import { NavLink } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 import './Sidebar.css';
 
@@ -23,6 +24,16 @@ const navigation = [
 ];
 
 function Sidebar({ onAddMemory }) {
+  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+    const { error } = await logout();
+
+    if (error) {
+      console.error('Logout error:', error.message);
+    }
+  };
+
   return (
     <aside className="sidebar">
 
@@ -86,7 +97,15 @@ function Sidebar({ onAddMemory }) {
           <span>Two adventurers</span>
         </div>
 
-        <Settings size={18} className="settings-icon" />
+        <button
+          type="button"
+          className="logout-button"
+          onClick={handleLogout}
+          title="Log out"
+          aria-label="Log out"
+        >
+          <LogOut size={18} />
+        </button>
       </div>
 
     </aside>

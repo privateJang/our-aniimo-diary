@@ -58,6 +58,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
     const [form, setForm] = useState(initialForm);
     const [images, setImages] = useState([]);
     const [error, setError] = useState('');
+    const [isSaving, setIsSaving] = useState(false);
 
     const fileInputRef = useRef(null);
 
@@ -65,7 +66,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
         if (!isOpen) return;
 
         function handleEscape(event) {
-            if (event.key === 'Escape') {
+            if (event.key === 'Escape' && !isSaving) {
                 handleClose();
             }
         }
@@ -75,7 +76,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
         return () => {
             document.removeEventListener('keydown', handleEscape);
         };
-    }, [isOpen]);
+    }, [isOpen, isSaving]);
 
     if (!isOpen) return null;
 
@@ -139,13 +140,20 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
 
         setError(errors.length ? errors.join(' ') : '');
 
-        // Allows selecting the same file again after removing it.
         if (fileInputRef.current) {
             fileInputRef.current.value = '';
         }
     };
 
     const removeImage = (imageId) => {
+        const imageToRemove = images.find(
+            (image) => image.id === imageId
+        );
+
+        if (imageToRemove) {
+            URL.revokeObjectURL(imageToRemove.preview);
+        }
+
         setImages((previous) =>
             previous.filter((image) => image.id !== imageId)
         );
@@ -154,6 +162,10 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
     };
 
     const resetForm = () => {
+        images.forEach((image) => {
+            URL.revokeObjectURL(image.preview);
+        });
+
         setForm({
             ...initialForm,
             dateTaken: getToday()
@@ -168,12 +180,16 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
     };
 
     const handleClose = () => {
+        if (isSaving) return;
+
         resetForm();
         onClose();
     };
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
+
+        if (isSaving) return;
 
         if (images.length === 0) {
             setError('Please select at least one screenshot.');
@@ -190,6 +206,9 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
             return;
         }
 
+        setError('');
+        setIsSaving(true);
+
         const sharedDetails = {
             ...form,
             title: form.title.trim(),
@@ -204,15 +223,29 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
             imageFile: image.file
         }));
 
-        onSave(newMemories);
-        resetForm();
+        try {
+            await onSave(newMemories);
+            resetForm();
+        } catch (uploadError) {
+            console.error('Memory upload error:', uploadError);
+
+            setError(
+                uploadError.message ||
+                'Something went wrong while saving your memories.'
+            );
+        } finally {
+            setIsSaving(false);
+        }
     };
 
     return (
         <div
             className="upload-overlay"
             onMouseDown={(event) => {
-                if (event.target === event.currentTarget) {
+                if (
+                    event.target === event.currentTarget &&
+                    !isSaving
+                ) {
                     handleClose();
                 }
             }}
@@ -236,6 +269,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                         type="button"
                         className="modal-close"
                         onClick={handleClose}
+                        disabled={isSaving}
                         aria-label="Close upload modal"
                     >
                         <X size={20} />
@@ -259,12 +293,14 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                                 accept="image/*"
                                 multiple
                                 hidden
+                                disabled={isSaving}
                                 onChange={handleImageChange}
                             />
 
                             <button
                                 type="button"
                                 className="upload-dropzone"
+                                disabled={isSaving}
                                 onClick={() => fileInputRef.current?.click()}
                             >
                                 <div className="upload-cloud-icon">
@@ -314,6 +350,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                                                 <button
                                                     type="button"
                                                     className="remove-image-button"
+                                                    disabled={isSaving}
                                                     onClick={() => removeImage(image.id)}
                                                     aria-label={`Remove ${image.file.name}`}
                                                 >
@@ -330,6 +367,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                                     <button
                                         type="button"
                                         className="add-more-photos-button"
+                                        disabled={isSaving}
                                         onClick={() => fileInputRef.current?.click()}
                                     >
                                         <ImagePlus size={15} />
@@ -360,6 +398,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                                 onChange={handleChange}
                                 placeholder="Our beautiful adventure..."
                                 maxLength={80}
+                                disabled={isSaving}
                             />
                         </div>
 
@@ -373,6 +412,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                                 name="map"
                                 value={form.map}
                                 onChange={handleChange}
+                                disabled={isSaving}
                             >
                                 <option value="Idyll">🌍 Idyll</option>
                                 <option value="Astra">🌌 Astra</option>
@@ -391,6 +431,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                                     name="region"
                                     value={form.region}
                                     onChange={handleChange}
+                                    disabled={isSaving}
                                 >
                                     <option value="">
                                         Select {form.map} region
@@ -416,6 +457,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                                     onChange={handleChange}
                                     placeholder="Enter location"
                                     maxLength={100}
+                                    disabled={isSaving}
                                 />
                             </div>
 
@@ -435,6 +477,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                                     name="dateTaken"
                                     value={form.dateTaken}
                                     onChange={handleChange}
+                                    disabled={isSaving}
                                 />
                             </div>
                         </div>
@@ -452,6 +495,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                                 placeholder="Write something about this memory..."
                                 rows={3}
                                 maxLength={500}
+                                disabled={isSaving}
                             />
                         </div>
 
@@ -467,6 +511,7 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                             type="button"
                             className="cancel-upload-button"
                             onClick={handleClose}
+                            disabled={isSaving}
                         >
                             Cancel
                         </button>
@@ -474,9 +519,13 @@ function PhotoUploadModal({ isOpen, onClose, onSave }) {
                         <button
                             type="submit"
                             className="save-memory-button"
+                            disabled={isSaving}
                         >
                             <ImagePlus size={17} />
-                            Save {images.length > 0 ? `${images.length} Memories` : 'Memories'} ♡
+
+                            {isSaving
+                                ? 'Uploading Memories...'
+                                : `Save ${images.length > 0 ? `${images.length} Memories` : 'Memories'} ♡`}
                         </button>
 
                     </div>

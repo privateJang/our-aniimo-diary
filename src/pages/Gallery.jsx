@@ -53,6 +53,11 @@ function Gallery({
 
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [editingPhoto, setEditingPhoto] = useState(null);
+  const [photoToDelete, setPhotoToDelete] = useState(null);
+
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+
   const [showFilters, setShowFilters] = useState(false);
 
   const filteredPhotos = useMemo(() => {
@@ -159,17 +164,39 @@ function Gallery({
   };
 
   const handleDelete = (photo) => {
-    const confirmed = window.confirm(
-      `Are you sure you want to delete "${photo.title}"?`
-    );
+    setPhotoToDelete(photo);
+    setDeleteError('');
+  };
 
-    if (!confirmed) return;
+  const confirmDelete = async () => {
+    if (!photoToDelete || isDeleting) return;
 
-    onDeletePhoto(photo.id);
+    setIsDeleting(true);
+    setDeleteError('');
 
-    if (selectedPhoto?.id === photo.id) {
-      setSelectedPhoto(null);
+    try {
+      await onDeletePhoto(photoToDelete.id);
+
+      if (selectedPhoto?.id === photoToDelete.id) {
+        setSelectedPhoto(null);
+      }
+
+      setPhotoToDelete(null);
+    } catch (error) {
+      console.error('Delete error:', error);
+      setDeleteError(
+        'Something went wrong while deleting this memory. Please try again.'
+      );
+    } finally {
+      setIsDeleting(false);
     }
+  };
+
+  const closeDeleteModal = () => {
+    if (isDeleting) return;
+
+    setPhotoToDelete(null);
+    setDeleteError('');
   };
 
   return (
@@ -189,7 +216,6 @@ function Gallery({
       </header>
 
       <section className="gallery-summary">
-
         <div>
           <ImageIcon size={20} />
 
@@ -226,11 +252,9 @@ function Gallery({
             <span>Favorite Moments</span>
           </div>
         </div>
-
       </section>
 
       <section className="gallery-toolbar">
-
         <div className="gallery-search">
           <Search size={18} />
 
@@ -260,12 +284,10 @@ function Gallery({
           <SlidersHorizontal size={17} />
           Filters
         </button>
-
       </section>
 
       {showFilters && (
         <section className="gallery-filters">
-
           <div className="gallery-filter-field">
             <label>Date Added / Taken</label>
 
@@ -299,14 +321,11 @@ function Gallery({
           >
             Reset Filters
           </button>
-
         </section>
       )}
 
       <section className="gallery-collection">
-
         <div className="gallery-collection-header">
-
           <div>
             <h2>All Memories ♡</h2>
 
@@ -323,17 +342,12 @@ function Gallery({
               ? 'Newest First'
               : 'Oldest First'}
           </div>
-
         </div>
 
         {filteredPhotos.length > 0 ? (
-
           <div className="gallery-grid">
-
             {filteredPhotos.map(photo => (
-
               <article className="gallery-card" key={photo.id}>
-
                 <div
                   className="gallery-card-image"
                   onClick={() => setSelectedPhoto(photo)}
@@ -349,7 +363,6 @@ function Gallery({
                     }
                   }}
                 >
-
                   <img
                     src={photo.imageUrl}
                     alt={photo.title}
@@ -362,8 +375,9 @@ function Gallery({
 
                   <button
                     type="button"
-                    className={`gallery-heart ${photo.isFavorite ? 'favorited' : ''
-                      }`}
+                    className={`gallery-heart ${
+                      photo.isFavorite ? 'favorited' : ''
+                    }`}
                     onClick={event => {
                       event.stopPropagation();
                       onToggleFavorite(photo.id);
@@ -383,17 +397,13 @@ function Gallery({
                   <div className="gallery-image-overlay">
                     <span>View Memory</span>
                   </div>
-
                 </div>
 
                 <div className="gallery-card-details">
-
                   <div className="gallery-card-title">
-
                     <h3>{photo.title}</h3>
 
                     <div className="gallery-card-actions">
-
                       <button
                         type="button"
                         title="Edit memory"
@@ -412,9 +422,7 @@ function Gallery({
                       >
                         <Trash2 size={15} />
                       </button>
-
                     </div>
-
                   </div>
 
                   <p>
@@ -432,19 +440,12 @@ function Gallery({
                     <CalendarDays size={12} />
                     {formatDate(photo.dateTaken)}
                   </span>
-
                 </div>
-
               </article>
-
             ))}
-
           </div>
-
         ) : (
-
           <div className="gallery-empty-state">
-
             <div className="gallery-empty-icon">
               <ImageIcon size={32} />
             </div>
@@ -461,15 +462,11 @@ function Gallery({
             >
               Clear All Filters
             </button>
-
           </div>
-
         )}
-
       </section>
 
       {selectedPhoto && (
-
         <div
           className="gallery-preview-overlay"
           onMouseDown={event => {
@@ -478,9 +475,7 @@ function Gallery({
             }
           }}
         >
-
           <div className="gallery-preview-modal">
-
             <button
               type="button"
               className="gallery-preview-close"
@@ -496,7 +491,6 @@ function Gallery({
             />
 
             <div className="gallery-preview-details">
-
               <h2>{selectedPhoto.title}</h2>
 
               <p>
@@ -525,7 +519,6 @@ function Gallery({
               )}
 
               <div className="preview-actions">
-
                 <button
                   type="button"
                   onClick={() => {
@@ -561,19 +554,13 @@ function Gallery({
                     ? 'Unfavorite'
                     : 'Favorite'}
                 </button>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
-
       )}
 
       {editingPhoto && (
-
         <div
           className="gallery-preview-overlay"
           onMouseDown={event => {
@@ -582,14 +569,11 @@ function Gallery({
             }
           }}
         >
-
           <form
             className="gallery-edit-modal"
             onSubmit={handleEdit}
           >
-
             <div className="gallery-edit-header">
-
               <div>
                 <h2>Edit Memory ♡</h2>
                 <p>Update your adventure details.</p>
@@ -602,11 +586,9 @@ function Gallery({
               >
                 <X size={20} />
               </button>
-
             </div>
 
             <div className="gallery-edit-fields">
-
               <label>
                 Memory Title
 
@@ -648,7 +630,6 @@ function Gallery({
                   <option value="Astra">
                     🌌 Astra
                   </option>
-
                 </select>
               </label>
 
@@ -680,13 +661,10 @@ function Gallery({
                       ? [editingPhoto.region]
                       : [])
                   ].map(region => (
-
                     <option key={region} value={region}>
                       {region}
                     </option>
-
                   ))}
-
                 </select>
               </label>
 
@@ -736,11 +714,9 @@ function Gallery({
                   }
                 />
               </label>
-
             </div>
 
             <div className="gallery-edit-footer">
-
               <button
                 type="button"
                 onClick={() => setEditingPhoto(null)}
@@ -751,15 +727,83 @@ function Gallery({
               <button type="submit">
                 Save Changes ♡
               </button>
-
             </div>
-
           </form>
-
         </div>
-
       )}
 
+      {photoToDelete && (
+        <div
+          className="gallery-preview-overlay gallery-delete-overlay"
+          onMouseDown={event => {
+            if (event.target === event.currentTarget) {
+              closeDeleteModal();
+            }
+          }}
+        >
+          <div
+            className="gallery-delete-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-memory-title"
+          >
+            <button
+              type="button"
+              className="gallery-delete-close"
+              onClick={closeDeleteModal}
+              disabled={isDeleting}
+              aria-label="Close confirmation"
+            >
+              <X size={20} />
+            </button>
+
+            <div className="gallery-delete-icon">
+              <Trash2 size={27} />
+            </div>
+
+            <h2 id="delete-memory-title">
+              Delete this memory?
+            </h2>
+
+            <p className="gallery-delete-message">
+              Are you sure you want to remove{' '}
+              <strong>"{photoToDelete.title}"</strong>{' '}
+              from your diary?
+            </p>
+
+            <span className="gallery-delete-note">
+              This memory will disappear from your gallery,
+              but its record will be kept in the database.
+            </span>
+
+            {deleteError && (
+              <p className="gallery-delete-error" role="alert">
+                {deleteError}
+              </p>
+            )}
+
+            <div className="gallery-delete-actions">
+              <button
+                type="button"
+                className="gallery-delete-cancel"
+                onClick={closeDeleteModal}
+                disabled={isDeleting}
+              >
+                Keep Memory
+              </button>
+
+              <button
+                type="button"
+                className="gallery-delete-confirm"
+                onClick={confirmDelete}
+                disabled={isDeleting}
+              >
+                {isDeleting ? 'Deleting...' : 'Yes, Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
