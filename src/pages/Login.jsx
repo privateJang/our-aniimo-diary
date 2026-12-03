@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { supabase } from '../lib/supabase';
 import { Heart, Lock, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
 import './Login.css';
 
 function Login() {
@@ -9,12 +12,15 @@ function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const [message, setMessage] = useState('');
     const [loading, setLoading] = useState(false);
+    const [resetLoading, setResetLoading] = useState(false);
 
     const handleSubmit = async (event) => {
         event.preventDefault();
 
         setError('');
+        setMessage('');
         setLoading(true);
 
         const { error } = await login(email.trim(), password);
@@ -24,6 +30,35 @@ function Login() {
         }
 
         setLoading(false);
+    };
+
+    const handlePasswordReset = async () => {
+        setError('');
+        setMessage('');
+
+        if (!email.trim()) {
+            setError('Please enter your email address first.');
+            return;
+        }
+
+        setResetLoading(true);
+
+        const { error } = await supabase.auth.resetPasswordForEmail(
+            email.trim(),
+            {
+                redirectTo: `${window.location.origin}/reset-password`
+            }
+        );
+
+        if (error) {
+            setError(error.message);
+        } else {
+            setMessage(
+                'Password reset link sent! Please check your email. ♡'
+            );
+        }
+
+        setResetLoading(false);
     };
 
     return (
@@ -41,6 +76,7 @@ function Login() {
 
                 <form onSubmit={handleSubmit}>
                     <label htmlFor="login-email">Email Address</label>
+
                     <div className="login-input">
                         <Mail size={18} />
                         <input
@@ -54,6 +90,7 @@ function Login() {
                     </div>
 
                     <label htmlFor="login-password">Password</label>
+
                     <div className="login-input">
                         <Lock size={18} />
                         <input
@@ -66,8 +103,23 @@ function Login() {
                         />
                     </div>
 
+                    <button
+                        type="button"
+                        className="forgot-password-button"
+                        onClick={handlePasswordReset}
+                        disabled={resetLoading}
+                    >
+                        {resetLoading
+                            ? 'Sending reset link...'
+                            : 'Forgot Password?'}
+                    </button>
+
                     {error && (
                         <p className="login-error">{error}</p>
+                    )}
+
+                    {message && (
+                        <p className="login-success">{message}</p>
                     )}
 
                     <button

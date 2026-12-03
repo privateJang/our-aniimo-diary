@@ -145,3 +145,34 @@
         padding: 35px 25px;
     }
 }
+
+
+.forgot-password-button {
+    display: block;
+    margin: -8px 0 18px auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #d779ac;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.forgot-password-button:hover {
+    color: #c5659a;
+    text-decoration: underline;
+}
+
+.forgot-password-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-success {
+    margin: 0 0 15px;
+    color: #398b68;
+    font-size: 13px;
+    line-height: 1.5;
+}

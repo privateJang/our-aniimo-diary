@@ -1,6 +1,11 @@
 import { useState, useCallback } from 'react';
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    useLocation
+} from 'react-router-dom';
 
 import { useAuth } from './context/AuthContext';
 
@@ -12,12 +17,13 @@ import ExploreMap from './pages/ExploreMap';
 import Calendar from './pages/Calendar';
 import Favorites from './pages/Favorites';
 import Login from './pages/Login';
+import PasswordSetup from './pages/PasswordSetup';
 
 function AppLayout() {
     const { user, isDiaryMember, loading } = useAuth();
+    const location = useLocation();
 
     const [isUploadOpen, setIsUploadOpen] = useState(false);
-
     const [photos, setPhotos] = useState([]);
 
     const handleAddPhoto = (newMemories) => {
@@ -72,9 +78,13 @@ function AppLayout() {
         );
     }
 
-  if (!user || !isDiaryMember) {
-    return <Login />;
-  }
+    if (location.pathname === '/reset-password') {
+        return <PasswordSetup />;
+    }
+
+    if (!user || !isDiaryMember) {
+        return <Login />;
+    }
 
     return (
         <div className="app-shell">
