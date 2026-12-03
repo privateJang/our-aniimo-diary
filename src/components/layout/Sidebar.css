@@ -1,0 +1,276 @@
+.sidebar {
+  width: 260px;
+  height: calc(100vh - 40px);
+
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
+
+  background: linear-gradient(180deg, #FFF8FC 0%, #FFF0F8 100%);
+  border-right: 1px solid #F5DCEB;
+
+  padding: 30px 20px;
+
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-brand,
+.sidebar-profile,
+.sidebar-add {
+  flex-shrink: 0;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  padding: 0 8px;
+}
+
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  border-radius: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-brand h2 {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.sidebar-brand span {
+  font-size: 13px;
+  color: var(--pink-dark);
+  font-weight: 800;
+}
+
+.sidebar-label {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #B5A8BC;
+  margin: 0 12px 15px;
+}
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #FCE1F0;
+  color: #D65F9D;
+}
+
+.nav-item.active {
+  box-shadow: inset 3px 0 0 #D779AC;
+}
+
+
+.sidebar-add {
+  margin-top: auto;
+  margin-bottom: 25px;
+  background: linear-gradient(145deg, #FCE4F1, #F0E9FF);
+  border: 1px solid #F5D9EB;
+  border-radius: 20px;
+  padding: 22px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.add-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 12px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--pink-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-add h3 {
+  font-size: 14px;
+  color: #654B75;
+  margin-bottom: 7px;
+}
+
+.sidebar-add p {
+  font-size: 11px;
+  color: #927D9F;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.add-photo-button {
+  background: linear-gradient(135deg, #E98ABD, #D779AC);
+  color: white;
+  width: 100%;
+  padding: 11px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.add-photo-button:hover {
+  background: #C9689C;
+  transform: translateY(-2px);
+}
+
+.sidebar-profile {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-avatar {
+  width: 38px;
+  height: 38px;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.profile-info strong {
+  font-size: 12px;
+}
+
+.profile-info span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.settings-icon {
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+}
+
+
+.memory-image {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  background: var(--pink-light);
+}
+
+.memory-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+
+/* COMPACT SIDEBAR FOR SHORTER SCREENS */
+
+@media (max-height: 750px) and (min-width: 769px) {
+  .sidebar {
+    padding: 20px 20px;
+  }
+
+  .sidebar-brand {
+    margin-bottom: 25px;
+  }
+
+  .sidebar-label {
+    margin-bottom: 10px;
+  }
+
+  .sidebar-navigation {
+    gap: 4px;
+  }
+
+  .nav-item {
+    padding: 10px 13px;
+  }
+
+  .sidebar-add {
+    padding: 14px 12px;
+    margin-bottom: 15px;
+    border-radius: 17px;
+  }
+
+  .add-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 8px;
+  }
+
+  .sidebar-add h3 {
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+
+  .sidebar-add p {
+    font-size: 10px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .add-photo-button {
+    padding: 9px;
+  }
+
+  .sidebar-profile {
+    padding-top: 13px;
+  }
+
+  .profile-avatar {
+    width: 34px;
+    height: 34px;
+  }
+}

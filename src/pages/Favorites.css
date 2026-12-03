@@ -1,0 +1,376 @@
+.favorites-page {
+    padding: 30px;
+    color: #112D4E;
+}
+
+.favorites-page-header {
+    margin-bottom: 28px;
+}
+
+.favorites-page-header .greeting {
+    color: #d88da9;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.favorites-page-header h1 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.favorites-page-header>p:last-child {
+    color: #8293a7;
+}
+
+.favorites-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fff0f5;
+    border: 1px solid #f4dce7;
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    max-width: 300px;
+}
+
+.favorites-summary-icon {
+    width: 48px;
+    height: 48px;
+    background: #f4cbdc;
+    color: #b86d8d;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+}
+
+.favorites-summary h2 {
+    margin: 0 0 5px;
+    font-size: 17px;
+}
+
+.favorites-summary p {
+    margin: 0;
+    color: #a17d91;
+    font-size: 12px;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.favorite-photo-card {
+    background: #fff;
+    border: 1px solid #f1e4eb;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(17, 45, 78, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.favorite-photo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(17, 45, 78, 0.09);
+}
+
+.favorite-photo-image {
+    position: relative;
+    height: 210px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.favorite-photo-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.favorite-photo-card:hover .favorite-photo-image img {
+    transform: scale(1.04);
+}
+
+.favorite-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 45, 78, 0.28);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.favorite-photo-card:hover .favorite-image-overlay {
+    opacity: 1;
+}
+
+.favorite-heart-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #d77e9f;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    z-index: 2;
+}
+
+.favorite-heart-button:hover {
+    transform: scale(1.12);
+}
+
+.favorite-photo-details {
+    padding: 15px;
+}
+
+.favorite-photo-details h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.favorite-photo-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.favorite-photo-meta span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #8293a7;
+    font-size: 12px;
+}
+
+.favorite-map-label {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 11px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: #fff0f5;
+    color: #b87594;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.favorite-photo-location {
+    margin: 10px 0 0;
+    color: #c18ba4;
+    font-size: 12px;
+}
+
+.favorites-empty-state {
+    min-height: 350px;
+    background: #fffafd;
+    border: 1px dashed #e8c4d4;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.favorites-empty-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #fce7ef;
+    color: #d88da9;
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+}
+
+.favorites-empty-state h2 {
+    margin: 0 0 10px;
+    font-size: 21px;
+}
+
+.favorites-empty-state p {
+    max-width: 350px;
+    color: #9292a0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.favorites-empty-decoration {
+    color: #d88da9;
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+.favorite-preview-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(17, 25, 45, 0.72);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    backdrop-filter: blur(5px);
+}
+
+.favorite-preview-modal {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    background: #fff;
+    border-radius: 20px;
+    overflow: auto;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.favorite-preview-close {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #52657a;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.favorite-preview-image {
+    position: relative;
+    width: 100%;
+    height: min(60vh, 520px);
+    background: #171923;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.favorite-preview-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.favorite-preview-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: #b87594;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.favorite-preview-arrow.previous {
+    left: 15px;
+}
+
+.favorite-preview-arrow.next {
+    right: 15px;
+}
+
+.favorite-preview-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 22px;
+}
+
+.favorite-preview-details h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.favorite-preview-details p {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 7px 0;
+    color: #8293a7;
+    font-size: 12px;
+}
+
+.favorite-preview-details .preview-location {
+    color: #c18ba4;
+}
+
+.favorite-preview-details .preview-notes {
+    display: block;
+    max-width: 500px;
+    line-height: 1.6;
+}
+
+.favorite-preview-heart {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    padding: 10px 13px;
+    border: 1px solid #f1d5e1;
+    border-radius: 10px;
+    background: #fff0f5;
+    color: #c16f91;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.favorite-preview-heart:hover {
+    background: #fce2ed;
+}
+
+.favorite-preview-counter {
+    padding: 0 22px 18px;
+    color: #a17d91;
+    font-size: 12px;
+    text-align: right;
+}
+
+@media (max-width: 600px) {
+    .favorites-page {
+        padding: 18px;
+    }
+
+    .favorites-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .favorite-preview-overlay {
+        padding: 12px;
+    }
+
+    .favorite-preview-details {
+        flex-direction: column;
+    }
+
+    .favorite-preview-image {
+        height: 45vh;
+    }
+}
